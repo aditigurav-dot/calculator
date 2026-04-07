@@ -1,0 +1,37 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Clone Code') {
+            steps {
+                bat 'echo Cloning repository...'
+                // If using Git:
+                // git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                bat 'javac Calculator.java'
+            }
+        }
+
+        stage('Run') {
+            steps {
+                bat 'java Calculator'
+            }
+        }
+    }
+
+    post {
+
+        success {
+            bat 'echo Build SUCCESSFUL'
+        }
+
+        failure {
+            bat 'echo Build FAILED'
+        }
+    }
+}
