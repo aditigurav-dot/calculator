@@ -5,33 +5,29 @@ pipeline {
 
         stage('Clone Code') {
             steps {
-                bat 'echo Cloning repository...'
-                // If using Git:
-                // git 'https://github.com/your-username/your-repo.git'
+                echo 'Code cloned from GitHub'
             }
         }
 
         stage('Build') {
             steps {
-                bat 'javac Calculator.java'
+                sh '$JAVA_HOME/bin/javac Calculator.java'
             }
         }
 
         stage('Run') {
             steps {
-                bat 'java Calculator'
+                sh '$JAVA_HOME/bin/java Calculator'
             }
         }
     }
 
     post {
-
         success {
-            bat 'echo Build SUCCESSFUL'
+            echo 'Build SUCCESSFUL'
         }
-
         failure {
-            bat 'echo Build FAILED'
+            echo 'Build FAILED'
         }
     }
 }
